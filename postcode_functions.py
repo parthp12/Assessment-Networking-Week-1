@@ -13,13 +13,9 @@ def load_cache() -> dict:
     # This function is used in Task 3, you can ignore it for now.
     if not os.path.exists(CACHE_FILE):
         return {}
-
-    try:
-        with open(CACHE_FILE, 'r', encoding='utf-8') as file:
-            data = json.load(file)
-            return data if isinstance(data, dict) else {}
-    except (OSError):
-        return {}
+    with open(CACHE_FILE, 'r', encoding='utf-8') as file:
+        data = json.load(file)
+        return data
 
 
 def save_cache(cache: dict):
@@ -29,12 +25,14 @@ def save_cache(cache: dict):
 
 
 def get_result(response):
+    '''Called each time an api is called and raises error'''
     if response.status_code != 200:
         raise req.RequestException("Unable to access API.")
     return response.json()["result"]
 
 
 def validate_postcode(postcode: str) -> bool:
+    '''Checks if a postcode is valid by checking cache or api'''
     if not isinstance(postcode, str):
         raise TypeError("Function expects a string.")
 
@@ -61,10 +59,11 @@ def get_postcode_for_location(lat: float, long: float) -> str:
 
     if not result:
         raise ValueError("No relevant postcode found.")
-    return (result[0]['postcode'])
+    return result[0]['postcode']
 
 
 def get_postcode_completions(postcode_start: str) -> list[str]:
+    '''Auto completes Postcode. Checks and updates cache'''
     if not isinstance(postcode_start, str):
         raise TypeError("Function expects a string.")
 
@@ -84,6 +83,7 @@ def get_postcode_completions(postcode_start: str) -> list[str]:
 
 
 def get_postcodes_details(postcodes: list[str]) -> dict:
+    '''Returns postcode details'''
     if not isinstance(postcodes, list):
         raise TypeError("Function expects a list of strings.")
     for postcode in postcodes:

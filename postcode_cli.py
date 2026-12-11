@@ -6,6 +6,7 @@ import postcode_functions as pf
 
 
 def get_arguments():
+    '''Creates arguments for CLI'''
     parser = ArgumentParser(description="Autocomplete or validate")
     parser.add_argument("--mode", "-m", required=True,
                         choices=["validate", "complete"], help="Enter validate or complete")
@@ -15,6 +16,7 @@ def get_arguments():
 
 
 if __name__ == "__main__":
+    '''Calls required functions based on arguments'''
     args = get_arguments()
     postcode = args.postcode.strip().upper()
     if args.mode == "validate":
