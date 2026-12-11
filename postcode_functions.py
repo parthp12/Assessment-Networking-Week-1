@@ -67,8 +67,20 @@ def get_postcode_for_location(lat: float, long: float) -> str:
 def get_postcode_completions(postcode_start: str) -> list[str]:
     if not isinstance(postcode_start, str):
         raise TypeError("Function expects a string.")
+
+    cache = load_cache()
+    if postcode_start in cache and 'completions' in cache[postcode_start]:
+        return cache[postcode_start]['completions']
+
     response = req.get(f"{BASE_URL}/{postcode_start}/autocomplete", timeout=10)
-    return get_result(response)
+    completions = get_result(response)
+
+    entry = cache.get(postcode_start, {})
+    entry['completions'] = completions
+    cache[postcode_start] = entry
+    save_cache(cache)
+
+    return completions
 
 
 def get_postcodes_details(postcodes: list[str]) -> dict:
