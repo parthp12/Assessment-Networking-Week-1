@@ -11,13 +11,21 @@ BASE_URL = "https://api.postcodes.io/postcodes"
 def load_cache() -> dict:
     """Loads the cache from a file and converts it from JSON to a dictionary."""
     # This function is used in Task 3, you can ignore it for now.
-    ...
+    if not os.path.exists(CACHE_FILE):
+        return {}
+
+    try:
+        with open(CACHE_FILE, 'r', encoding='utf-8') as file:
+            data = json.load(file)
+            return data if isinstance(data, dict) else {}
+    except (OSError):
+        return {}
 
 
 def save_cache(cache: dict):
     """Saves the cache to a file as JSON"""
-    # This function is used in Task 3, you can ignore it for now.
-    ...
+    with open(CACHE_FILE, 'w', encoding='utf-8') as file:
+        json.dump(cache, file, indent=4)
 
 
 def get_result(response):
@@ -29,8 +37,20 @@ def get_result(response):
 def validate_postcode(postcode: str) -> bool:
     if not isinstance(postcode, str):
         raise TypeError("Function expects a string.")
+
+    cache = load_cache()
+    if postcode in cache and 'valid' in cache[postcode]:
+        return cache[postcode]['valid']
     response = req.get(f"{BASE_URL}/{postcode}/validate", timeout=10)
-    return get_result(response)
+
+    valid_result = get_result(response)
+
+    entry = cache.get(postcode, {})
+    entry['valid'] = valid_result
+    cache[postcode] = entry
+    save_cache(cache)
+
+    return valid_result
 
 
 def get_postcode_for_location(lat: float, long: float) -> str:
