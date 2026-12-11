@@ -9,20 +9,14 @@ test_postcode_cli.py ................................                    [ 49%]
 test_postcode_functions.py ............................................. [ 98%]
 .                                                                        [100%]
 
-============================== 91 passed in 8.44s ==============================
+============================== 91 passed in 6.44s ==============================
 ************* Module postcode_cli
-postcode_cli.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_cli.py:19:4: W0105: String statement has no effect (pointless-string-statement)
 ************* Module postcode_functions
-postcode_functions.py:21:0: C0325: Unnecessary parens after 'except' keyword (superfluous-parens)
-postcode_functions.py:64:0: C0325: Unnecessary parens after 'return' keyword (superfluous-parens)
-postcode_functions.py:31:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:37:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:56:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:67:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:86:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_functions.py:54:0: C0116: Missing function or method docstring (missing-function-docstring)
 postcode_functions.py:4:0: C0411: standard import "os" should be placed before third party import "requests" (wrong-import-order)
 postcode_functions.py:5:0: C0411: standard import "json" should be placed before third party import "requests" (wrong-import-order)
 
 ------------------------------------------------------------------
-Your code has been rated at 8.78/10 (previous run: 8.78/10, +0.00)
+Your code has been rated at 9.50/10 (previous run: 9.50/10, +0.00)
 
