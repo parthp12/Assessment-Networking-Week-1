@@ -4,29 +4,25 @@ rootdir: /home/runner/work/Assessment-Networking-Week-1/Assessment-Networking-We
 plugins: requests-mock-1.12.1, platformdirs-4.14.10
 collected 91 items
 
-test_postcode_cache.py FFFFFFFFFFFFF                                     [ 14%]
+test_postcode_cache.py ....FFFFF....                                     [ 14%]
 test_postcode_cli.py ................................                    [ 49%]
 test_postcode_functions.py ............................................. [ 98%]
 .                                                                        [100%]
 
-======================== 13 failed, 78 passed in 5.81s =========================
+========================= 5 failed, 86 passed in 4.32s =========================
 ************* Module postcode_cli
 postcode_cli.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
 ************* Module postcode_functions
-postcode_functions.py:44:0: C0325: Unnecessary parens after 'return' keyword (superfluous-parens)
-postcode_functions.py:14:4: W2301: Unnecessary ellipsis constant (unnecessary-ellipsis)
-postcode_functions.py:20:4: W2301: Unnecessary ellipsis constant (unnecessary-ellipsis)
-postcode_functions.py:17:15: W0613: Unused argument 'cache' (unused-argument)
-postcode_functions.py:23:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:29:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:36:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:47:0: C0116: Missing function or method docstring (missing-function-docstring)
-postcode_functions.py:54:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_functions.py:21:0: C0325: Unnecessary parens after 'except' keyword (superfluous-parens)
+postcode_functions.py:64:0: C0325: Unnecessary parens after 'return' keyword (superfluous-parens)
+postcode_functions.py:31:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_functions.py:37:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_functions.py:56:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_functions.py:67:0: C0116: Missing function or method docstring (missing-function-docstring)
+postcode_functions.py:74:0: C0116: Missing function or method docstring (missing-function-docstring)
 postcode_functions.py:4:0: C0411: standard import "os" should be placed before third party import "requests" (wrong-import-order)
 postcode_functions.py:5:0: C0411: standard import "json" should be placed before third party import "requests" (wrong-import-order)
-postcode_functions.py:4:0: W0611: Unused import os (unused-import)
-postcode_functions.py:5:0: W0611: Unused import json (unused-import)
 
 ------------------------------------------------------------------
-Your code has been rated at 7.59/10 (previous run: 7.59/10, +0.00)
+Your code has been rated at 8.65/10 (previous run: 8.65/10, +0.00)
 
